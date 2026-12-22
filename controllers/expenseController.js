@@ -65,7 +65,7 @@ export const updateExpense = (req, res) => {
       date,
       category_id: category._id
     },
-    { new: true } // Return the updated document
+    { returnDocument: 'after' } // Return the updated document
   );
  })
  .then(updatedExpense => {
@@ -121,7 +121,6 @@ export const getExpenses = (req, res) => {
  //end date
  const endDate = new Date(Date.UTC(year, monthPart, 0, 23, 59, 59));    //Set date range filter
  dateFilter = { date: { $gte: startDate, $lte: endDate } };
- console.log(startDate, endDate);
  }
 
  // Prepare the user filter

@@ -9,7 +9,6 @@ before(async () => {
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
   await mongoose.connect(uri);
-  console.log('MongoDB connection established.');
 });
 
 // Clear collections before each test
