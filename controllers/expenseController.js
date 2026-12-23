@@ -5,6 +5,10 @@ import ExpenseCategory from '../models/expenseCategory.js';
 
 //createExpense() function
 export const createExpense = (req, res) => {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+    return res.status(400).json({ error: 'A JSON request body is required.' });
+  }
+
   //Extract fields from the request body
   const { user_id, description, amount, date, categoryName } = req.body;
 
@@ -87,7 +91,7 @@ export const updateExpense = (req, res) => {
 //deleteExpense() function
 export const deleteExpense = (req, res) => {
  // Find and delete the expense
- Expense.findByIdAndDelete(req.params.id)
+ Expense.findByIdAndUpdate(req.params.id, {active: false}, {returnDocument: 'after'})
  .then(expense => {
    //If expense do not exist then return status code 400 with error message
    if (!expense) {
