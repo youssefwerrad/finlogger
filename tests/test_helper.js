@@ -18,3 +18,10 @@ beforeEach(async () => {
     await collections[key].deleteMany({});
  }
 });
+
+after(async () => {
+ await mongoose.disconnect();
+ if (mongoServer) {
+   await mongoServer.stop();
+ }
+});
