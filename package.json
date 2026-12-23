@@ -13,7 +13,7 @@
     "install:view": "cd views && npm install",
     "install:all": "npm run install:backend && npm run install:view",
     "test:backend": "mocha 'tests/**/*.test.js'",
-    "test:view": "cd views && npm test",
+    "test:view": "npm run build --prefix views",
     "test:all": "npm run test:backend && npm run test:view"
   },
   "dependencies": {
