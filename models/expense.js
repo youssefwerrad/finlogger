@@ -8,6 +8,7 @@ const expenseSchema = new mongoose.Schema({
  amount: { type: Number, required: true },
  date: { type: Date, required: true, default: Date.now },
  category_id: { type: String, ref: "ExpenseCategory", required: true },
+ active: {type: Boolean, default: true } //“active” field for soft delete functionality
 });
 
 //Create Expense model using expenseSchema

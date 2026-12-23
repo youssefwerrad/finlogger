@@ -5,6 +5,10 @@ import ExpenseCategory from '../models/expenseCategory.js';
 
 //createExpense() function
 export const createExpense = (req, res) => {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+    return res.status(400).json({ error: 'A JSON request body is required.' });
+  }
+
   //Extract fields from the request body
   const { user_id, description, amount, date, categoryName } = req.body;
 
@@ -87,7 +91,7 @@ export const updateExpense = (req, res) => {
 //deleteExpense() function
 export const deleteExpense = (req, res) => {
  // Find and delete the expense
- Expense.findByIdAndDelete(req.params.id)
+ Expense.findByIdAndUpdate(req.params.id, {active: false}, {returnDocument: 'after'})
  .then(expense => {
    //If expense do not exist then return status code 400 with error message
    if (!expense) {
@@ -121,6 +125,7 @@ export const getExpenses = (req, res) => {
  //end date
  const endDate = new Date(Date.UTC(year, monthPart, 0, 23, 59, 59));    //Set date range filter
  dateFilter = { date: { $gte: startDate, $lte: endDate } };
+ console.log(startDate, endDate);
  }
 
  // Prepare the user filter
@@ -134,6 +139,7 @@ export const getExpenses = (req, res) => {
  $match: {
    ...dateFilter,
    ...userFilter,
+   active: true   //fetch only active documents
  },
  },
  {
@@ -170,6 +176,7 @@ export const getExpenses = (req, res) => {
  });
 };
 
+// get expense summary function
 export const getExpenseSummary = (req, res) => {
  const { userId, month } = req.query;
  // Prepare date filters if month is provided
@@ -190,6 +197,7 @@ export const getExpenseSummary = (req, res) => {
      $match: {
        ...userFilter,
        ...dateFilter,
+       active: true   //fetch only active documents
      },
    },
    {

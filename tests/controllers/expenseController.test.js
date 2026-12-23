@@ -48,6 +48,13 @@ describe('Expense Controller', () => {
             expect(res.body.message).to.equal('Expense created successfully.');
     });
 
+    it('should return 400 when the request body is missing', async () => {
+        const res = await request(app).post('/expenses');
+
+        expect(res.status).to.equal(400);
+        expect(res.body.error).to.equal('A JSON request body is required.');
+    });
+
     //Test for creating expense API validation functionality
     it('should return 400 if required validation fails', async () => {
 
